@@ -1,0 +1,11 @@
+body {
+    background-colour: #1e293b;
+    color:blue;
+    font-family: Helvetica, cormorant garamonda;
+    text-align:center;
+    padding: 40px;
+}
+
+h1 {
+    color:#38bdf8;
+}

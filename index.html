@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Dipanshu Kaushik</title>
+            <link rel="stylesheet" href="Style.css"
+        </head>
+        <body>
+            <h1>Hello, I am Dipanshu</h1>
+            <p>This is my First Website.</p>
+            <button id ="myButton">Mujhe click kro</button>
+            <p id="message"></p>
+            <p id="counter"></p>
+            <input type ="text" id="nameInput" placeholder="Apna naam likhein">
+            <button id="greetButton">Hello bolo</button>
+            <p id="greeting"></p>
+            <h2>Mera To-Do List</h2>
+            <input type ="text" id="taskInput" placeholder="Naya kaam likhein">
+            <button id ="addButton">Add</button>
+            <ul id="taskList"></ul>
+            <script>
+  const button = document.getElementById("myButton");
+  const message = document.getElementById("message");
+  const counter = document.getElementById("counter");
+  const nameInput = document.getElementById("nameInput");
+  const greetButton = document.getElementById("greetButton");
+  const greeting = document.getElementById("greeting");
+  const taskInput = document.getElementById("taskInput");
+  const addButton = document.getElementById("addButton");
+  const taskList = document.getElementById("taskList");
+
+  let count = 0;
+
+  button.addEventListener("click", function () {
+    message.textContent = "Wah! Aapne button click kiya.";
+    count = count + 1;
+    counter.textContent = "Clicks: " + count;
+  });
+
+  greetButton.addEventListener("click", function () {
+    const name = nameInput.value;
+    greeting.textContent = "Hello, " + name + "!";
+  });
+
+  function saveTasks() {
+    const tasks = [];
+    taskList.querySelectorAll("li").forEach(function (li) {
+      tasks.push(li.textContent);
+    });
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }
+
+  function addTask(text) {
+    const li = document.createElement("li");
+    li.textContent = text;
+
+    li.addEventListener("click", function () {
+      li.remove();
+      saveTasks();
+    });
+
+    taskList.appendChild(li);
+  }
+
+  addButton.addEventListener("click", function () {
+    const taskText = taskInput.value;
+
+    if (taskText === "") {
+      return;
+    }
+
+    addTask(taskText);
+    saveTasks();
+    taskInput.value = "";
+  });
+
+  const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  savedTasks.forEach(function (task) {
+    addTask(task);
+  });
+</script>
